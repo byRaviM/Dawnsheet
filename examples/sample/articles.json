@@ -1,0 +1,53 @@
+[
+  {
+    "section": "Science",
+    "title": "The telescope that stared at an empty patch of sky",
+    "why": "How two million seconds of patience turned darkness into thousands of galaxies.",
+    "image": "hubble.jpg",
+    "text": [
+      "Point a telescope at a patch of sky where nothing seems to be, and you would expect a picture of nothing. Astronomers did it anyway. They chose a small area in the southern constellation Fornax, far narrower than the full Moon, and let the Hubble Space Telescope return to it again and again for ten years.",
+      "Added together, those pictures amount to about two million seconds of looking. The result, published in 2012, is called the eXtreme Deep Field. It holds about 5,500 galaxies. Almost every smudge, dot and spiral in it is one of them.",
+      "The method is simple. Light from the faintest galaxies arrives in such small amounts that a single picture misses it. Combine many pictures, and the light adds up while the noise evens out.",
+      "What makes the picture strange is that it is not one moment. Light takes time to travel, so the farther away a galaxy is, the longer ago its light left. Large, tidy spirals in the foreground appear roughly as they were in a grown-up universe. The tiny red specks behind them appear as they were when the universe was less than a tenth of its present age.",
+      "So the picture works like a drill core through ice. Each layer is older than the one above it. Nobody has to imagine how galaxies grew from small, untidy clumps into orderly wheels, because the stages lie next to each other in the same frame.",
+      "The patch was chosen because it was dull. That turned out to be its best quality: with no bright stars in the way, there was nothing to look at except everything else."
+    ]
+  },
+  {
+    "section": "Food",
+    "title": "Why coffee tastes of more than its beans",
+    "why": "Most of the flavour in your cup did not exist until the beans were roasted.",
+    "image": "coffee.jpg",
+    "text": [
+      "A raw coffee bean is green, hard and smells faintly of grass. Brew it, and you get something thin and sour that few people would finish. Nearly everything we call the taste of coffee is made later, in the roaster.",
+      "As the beans heat up, they first lose water. Then sugars and the building blocks of proteins start to react with each other, the same family of reactions that browns bread and seared meat. Hundreds of new substances appear, and many of them have a smell.",
+      "Near 200 degrees Celsius the beans crack open with an audible pop. Roasters call this the first crack, and it is their most important signal. Stop soon afterwards, and more of the bean's own character remains, often fruity and sharp. Go on, and the taste of the roast itself takes over: darker, more bitter, with less acid.",
+      "The last step is yours. Water does not dissolve everything at once. Acids come out early, sweetness follows, and bitter substances take longest. That is why a cup that ran through too fast tastes sour, and one that ran too long tastes harsh.",
+      "It also explains the most useful trick at home. If your coffee is sour, grind finer or wait longer. If it is bitter, grind coarser or stop sooner. Change one thing at a time, and write it down."
+    ]
+  },
+  {
+    "section": "History",
+    "title": "North was not always at the top",
+    "why": "A look at who decided which way up the world should be.",
+    "text": [
+      "Turn a map upside down and it looks wrong, though nothing about the planet has changed. There is no up in space. North is at the top because map makers agreed on it, and for a long time they did not.",
+      "Many medieval European maps put east at the top, towards the place where paradise was thought to be. The word orientation still remembers this: it comes from the orient, the direction of sunrise. In the twelfth century the geographer al-Idrisi, who worked in Sicily, made a famous map of the world with south at the top.",
+      "The habit we know has an old root. Ptolemy, writing in Alexandria in the second century, described how to draw the world with north at the top. When his work was translated into Latin in the early fifteenth century, European printers copied the layout along with the contents.",
+      "Practical reasons helped. Sailors used the compass and the North Star, and a chart that lined up with both was easy to use. As printed atlases spread, the choice of a few workshops became the way everybody had learned to see the world.",
+      "Maps with south at the top are still sold. They are just as correct. Hang one on the wall for a week, and you notice how much of your picture of the world was a matter of habit."
+    ]
+  },
+  {
+    "section": "Surprise",
+    "title": "Every lighthouse has its own rhythm",
+    "why": "A light in the dark is only useful if you know which one it is.",
+    "text": [
+      "A sailor who sees a light on a dark coast has learned very little. The useful question is which light it is. On a shore with several lighthouses, a wrong guess can put a ship on the rocks as surely as no light at all.",
+      "The answer is time. Each lighthouse on a stretch of coast flashes in a pattern of its own, which sailors call its character. One might give a single flash every ten seconds. The next might give three quick flashes, then a pause. Charts print these patterns in a short code, so a navigator with a watch can put a name to a light.",
+      "Early lighthouses could not do this, because a fire simply burns. The change came with turning lenses. From the 1820s the French engineer Augustin Fresnel built them out of rings of glass, which bent the light of a single lamp into a few strong beams. As the lens turned, each beam swept over the sea, and from a ship it looked like a flash.",
+      "By day the light is no help, so the towers themselves are different. That is why some are striped, some are banded and some are plain white. The paint is not decoration. It is the same message, written for daylight.",
+      "Ships now find their way by satellite, yet the patterns are still kept up and still printed on the charts. A light needs no signal and no software, and it is hard to misread."
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "_comment": "Every source here publishes under an open licence or in the public domain. Check a site's terms before you add its feed. All settings are explained in docs/sections.md.",
+  "max_words": 12000,
+  "sections": [
+    {
+      "id": "news",
+      "title": "World",
+      "count": 2,
+      "max_age_days": 7,
+      "brief": "The stories from around the world that matter most. Prefer reporting and explanation over opinion.",
+      "feeds": [
+        "https://globalvoices.org/feed/",
+        "https://theconversation.com/global/politics/articles.atom"
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "Technology",
+      "count": 1,
+      "max_age_days": 14,
+      "brief": "One piece on how technology works or what it changes. No product announcements.",
+      "feeds": [
+        "https://theconversation.com/global/technology/articles.atom",
+        "https://www.eff.org/rss/updates.xml"
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Science",
+      "count": 1,
+      "max_age_days": 21,
+      "brief": "One finding or explainer, any field.",
+      "feeds": [
+        "https://theconversation.com/us/environment/articles.atom",
+        "https://www.nasa.gov/feed/"
+      ]
+    },
+    {
+      "id": "culture",
+      "title": "Culture",
+      "count": 1,
+      "max_age_days": 60,
+      "brief": "One piece on art, history, books or film.",
+      "feeds": [
+        "https://theconversation.com/global/arts/articles.atom",
+        "https://publicdomainreview.org/rss.xml"
+      ]
+    },
+    {
+      "id": "surprise",
+      "title": "Surprise",
+      "count": 1,
+      "max_age_days": 60,
+      "brief": "One long read far from the reader's usual topics.",
+      "feeds": [
+        "https://theconversation.com/global/articles.atom"
+      ],
+      "stand_in": true
+    }
+  ],
+  "repo": {
+    "title": "Trending on GitHub",
+    "on": false
+  },
+  "backpage": {
+    "title": "The Back Page",
+    "days": [
+      "sun"
+    ],
+    "on": true
+  },
+  "books": {
+    "title": "Books for you",
+    "count": 0
+  }
+}

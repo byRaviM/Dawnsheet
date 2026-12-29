@@ -1,0 +1,10 @@
+{
+  "paper_title": "The Morning Paper",
+  "timezone": "UTC",
+  "paper_time": "05:30",
+  "languages": "English",
+  "engines": [],
+  "pictures": false,
+  "mix_file": "mix.json",
+  "data_dir": "papers"
+}

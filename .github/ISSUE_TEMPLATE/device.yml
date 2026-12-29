@@ -1,0 +1,11 @@
+name: It works on my e-reader, or it doesn't
+description: Help us make the list of devices.
+body:
+  - type: input
+    attributes: {label: E-reader and software version, placeholder: "Kobo Clara BW, 4.44"}
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: What happened when you tapped the paper?
+      description: Did it download? Is it in the library? What happened to yesterday's paper?
+    validations: {required: true}

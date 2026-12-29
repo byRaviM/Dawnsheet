@@ -1,0 +1,405 @@
+[
+ {
+  "number": 267,
+  "title": "The Wrong Hats",
+  "question": [
+   "\"One of the most perplexing things I have come across lately,\" said Mr. Wilson, \"is this. Eight men had been dining not wisely but too well at a certain London restaurant. They were the last to leave, but not one man was in a condition to identify his own hat. Now, considering that they took their hats at random, what are the chances that every man took a hat that did not belong to him?\"",
+   "\"The first thing,\" said Mr. Waterson, \"is to see in how many different ways the eight hats could be taken.\"",
+   "\"That is quite easy,\" Mr. Stubbs explained. \"Multiply together the numbers, 1, 2, 3, 4, 5, 6, 7, and 8. Let me see – half a minute – yes; there are 40,320 different ways.\"",
+   "\"Now all you've got to do is to see in how many of these cases no man has his own hat,\" said Mr. Waterson.",
+   "\"Thank you, I'm not taking any,\" said Mr. Packhurst. \"I don't envy the man who attempts the task of writing out all those forty-thousand-odd cases and then picking out the ones he wants.\"",
+   "They all agreed that life is not long enough for that sort of amusement; and as nobody saw any other way of getting at the answer, the matter was postponed indefinitely. Can you solve the puzzle?"
+  ],
+  "answer": [
+   "The number of different ways in which eight persons, with eight hats, can each take the wrong hat, is 14,833.",
+   "Here are the successive solutions for any number of persons from one to eight: ",
+   "1: 0. 2: 1. 3: 2. 4: 9. 5: 44. 6: 265. 7: 1,854. 8: 14,833.",
+   "To get these numbers, multiply successively by 2, 3, 4, 5, etc. When the multiplier is even, add 1; when odd, deduct 1. Thus, 3 × 1 - 1 = 2; 4 × 2 + 1 = 9; 5 × 9 - 1 = 44; and so on. Or you can multiply the sum of the number of ways for n - 1 and n - 2 persons by n - 1, and so get the solution for n persons. Thus, 4(2 + 9) = 44; 5(9 + 44) = 265; and so on."
+  ]
+ },
+ {
+  "number": 57,
+  "title": "What Was The Time?",
+  "question": [
+   "\"I say, Rackbrane, what is the time?\" an acquaintance asked our friend the professor the other day. The answer was certainly curious.",
+   "\"If you add one quarter of the time from noon till now to half the time from now till noon to-morrow, you will get the time exactly.\"",
+   "What was the time of day when the professor spoke?"
+  ],
+  "answer": [
+   "The time must have been 9.36 p.m. A quarter of the time since noon is 2 hr. 24 min., and a half of the time till noon next day is 7 hr. 12 min. These added together make 9 hr. 36 min."
+  ]
+ },
+ {
+  "number": 102,
+  "title": "Mr. Gubbins In A Fog",
+  "question": [
+   "Mr. Gubbins, a diligent man of business, was much inconvenienced by a London fog. The electric light happened to be out of order and he had to manage as best he could with two candles. His clerk assured him that though both were of the same length one candle would burn for four hours and the other for five hours. After he had been working some time he put the candles out as the fog had lifted, and he then noticed that what remained of one candle was exactly four times the length of what was left of the other.",
+   "When he got home that night Mr. Gubbins, who liked a good puzzle, said to himself, \"Of course it is possible to work out just how long those two candles were burning to-day. I'll have a shot at it.\" But he soon found himself in a worse fog than the atmospheric one. Could you have assisted him in his dilemma? How long were the candles burning?"
+  ],
+  "answer": [
+   "The candles must have burnt for three hours and three-quarters. One candle had one-sixteenth of its total length left and the other four-sixteenths."
+  ]
+ },
+ {
+  "number": 363,
+  "title": "The Doctor's Query",
+  "question": [
+   "\"A curious little point occurred to me in my dispensary this morning,\" said a doctor. \"I had a bottle containing ten ounces of spirits of wine, and another bottle containing ten ounces of water. I poured a quarter of an ounce of spirits into the water and shook them up together. The mixture was then clearly forty to one. Then I poured back a quarter-ounce of the mixture, so that the two bottles should again each contain the same quantity of fluid. What proportion of spirits to water did the spirits of wine bottle then contain?\""
+  ],
+  "answer": [
+   "The mixture of spirits of wine and water is in the proportion of 40 to 1, just as in the other bottle it was in the proportion of 1 to 40."
+  ]
+ },
+ {
+  "number": 67,
+  "title": "Average Speed",
+  "question": [
+   "In a recent motor ride it was found that we had gone at the rate of ten miles an hour, but we did the return journey over the same route, owing to the roads being more clear of traffic, at fifteen miles an hour. What was our average speed? Do not be too hasty in your answer to this simple little question, or it is pretty certain that you will be wrong."
+  ],
+  "answer": [
+   "The average speed is twelve miles an hour, not twelve and a half, as most people will hastily declare. Take any distance you like, say sixty miles. This would have taken six hours going and four hours returning. The double journey of 120 miles would thus take ten hours, and the average speed is clearly twelve miles an hour."
+  ]
+ },
+ {
+  "number": 121,
+  "title": "Heads Or Tails",
+  "question": [
+   "Crooks, an inveterate gambler, at Goodwood recently said to a friend, \"I'll bet you half the money in my pocket on the toss of a coin – heads I win, tails I lose.\" The coin was tossed and the money handed over. He repeated the offer again and again, each time betting half the money then in his possession. We are not told how long the game went on, or how many times the coin was tossed, but this we know, that the number of times that Crooks lost was exactly equal to the number of times that he won. Now, did he gain or lose by this little venture?"
+  ],
+  "answer": [
+   "Crooks must have lost, and the longer he went on the more he would lose. In two tosses he would be left with three-quarters of his money, in four tosses with nine-sixteenths of his money, in six tosses with twenty-seven sixty-fourths of his money, and so on. The order of the wins and losses makes no difference, so long as their number is in the end equal."
+  ]
+ },
+ {
+  "number": 54,
+  "title": "A Family Party",
+  "question": [
+   "A certain family party consisted of 1 grandfather, 1 grandmother, 2 fathers, 2 mothers, 4 children, 3 grandchildren, 1 brother, 2 sisters, 2 sons, 2 daughters, 1 father-in-law, 1 mother-in-law, and 1 daughter-in-law. Twenty-three people, you will say. No; there were only seven persons present. Can you show how this might be?"
+  ],
+  "answer": [
+   "The party consisted of two little girls and a boy, their father and mother, and their father's father and mother."
+  ]
+ },
+ {
+  "number": 389,
+  "title": "The Football Players",
+  "question": [
+   "\"It is a glorious game!\" an enthusiast was heard to exclaim. \"At the close of last season, of the footballers of my acquaintance four had broken their left arm, five had broken their right arm, two had the right arm sound, and three had sound left arms.\" Can you discover from that statement what is the smallest number of players that the speaker could be acquainted with?",
+   "It does not at all follow that there were as many as fourteen men, because, for example, two of the men who had broken the left arm might also be the two who had sound right arms."
+  ],
+  "answer": [
+   "The smallest possible number of men is seven. They could be accounted for in three different ways: 1. Two with both arms sound, one with broken right arm, and four with both arms broken. 2. One with both arms sound, one with broken left arm, two with broken right arm, and three with both arms broken. 3. Two with left arm broken, three with right arm broken, and two with both arms broken. But if every man was injured, the last case is the only one that would apply."
+  ]
+ },
+ {
+  "number": 98,
+  "title": "Academic Courtesies",
+  "question": [
+   "In a certain mixed school, where a special feature was made of the inculcation of good manners, they had a curious rule on assembling every morning. There were twice as many girls as boys. Every girl made a bow to every other girl, to every boy, and to the teacher. Every boy made a bow to every other boy, to every girl, and to the teacher. In all there were nine hundred bows made in that model academy every morning. Now, can you say exactly how many boys there were in the school? If you are not very careful, you are likely to get a good deal out in your calculation."
+  ],
+  "answer": [
+   "There must have been ten boys and twenty girls. The number of bows girl to girl was therefore 380, of boy to boy 90, of girl with boy 400, and of boys and girls to teacher 30, making together 900, as stated. It will be remembered that it was not said that the teacher himself returned the bows of any child."
+  ]
+ },
+ {
+  "number": 178,
+  "title": "The Cardboard Box",
+  "question": [
+   "This puzzle is not difficult, but it will be found entertaining to discover the simple rule for its solution. I have a rectangular cardboard box. The top has an area of 120 square inches, the side 96 square inches, and the end 80 square inches. What are the exact dimensions of the box?"
+  ],
+  "answer": [
+   "The areas of the top and side multiplied together and divided by the area of the end give the square of the length. Similarly, the product of top and end divided by side gives the square of the breadth; and the product of side and end divided by the top gives the square of the depth. But we only need one of these operations. Let us take the first. Thus, 120 × 96 divided by 80 equals 144, the square of 12. Therefore the length is 12 inches, from which we can, of course, at once get the breadth and depth – 10 in. and 8 in. respectively."
+  ]
+ },
+ {
+  "number": 397,
+  "title": "The Montenegrin Dice Game",
+  "question": [
+   "It is said that the inhabitants of Montenegro have a little dice game that is both ingenious and well worth investigation. The two players first select two different pairs of odd numbers (always higher than 3) and then alternately toss three dice. Whichever first throws the dice so that they add up to one of his selected numbers wins. If they are both successful in two successive throws it is a draw and they try again. For example, one player may select 7 and 15 and the other 5 and 13. Then if the first player throws so that the three dice add up 7 or 15 he wins, unless the second man gets either 5 or 13 on his throw.",
+   "The puzzle is to discover which two pairs of numbers should be selected in order to give both players an exactly even chance."
+  ],
+  "answer": [
+   "The players should select the pairs 5 and 9, and 13 and 15, if the chances of winning are to be quite equal. There are 216 different ways in which the three dice may fall. They may add up 5 in 6 different ways and 9 in 25 different ways, making 31 chances out of 216 for the player who selects these numbers. Also the dice may add up 13 in 21 different ways, and 15 in 10 different ways, thus giving the other player also 31 chances in 216."
+  ]
+ },
+ {
+  "number": 103,
+  "title": "Painting The Lamp-Posts",
+  "question": [
+   "Tim Murphy and Pat Donovan were engaged by the local authorities to paint the lamp-posts in a certain street. Tim, who was an early riser, arrived first on the job, and had painted three on the south side when Pat turned up and pointed out that Tim's contract was for the north side. So Tim started afresh on the north side and Pat continued on the south. When Pat had finished his side he went across the street and painted six posts for Tim, and then the job was finished. As there was an equal number of lamp-posts on each side of the street, the simple question is: Which man painted the more lamp-posts, and just how many more?"
+  ],
+  "answer": [
+   "Pat must have painted six more posts than Tim, no matter how many lamp-posts there were. For example, suppose twelve on each side; then Pat painted fifteen and Tim nine. If a hundred on each side, Pat painted one hundred and three, and Tim only ninety-seven"
+  ]
+ },
+ {
+  "number": 286,
+  "title": "Painting The Die",
+  "question": [
+   "In how many different ways may the numbers on a single die be marked, with the only condition that the 1 and 6, the 2 and 5, and the 3 and 4 must be on opposite sides? It is a simple enough question, and yet it will puzzle a good many people."
+  ],
+  "answer": [
+   "The 1 can be marked on any one of six different sides. For every side occupied by 1 we have a selection of four sides for the 2. For every situation of the 2 we have two places for the 3. (The 6, 5, and 4 need not be considered, as their positions are determined by the 1, 2, and 3.) Therefore 6, 4, and 2 multiplied together make 48 different ways – the correct answer."
+  ]
+ },
+ {
+  "number": 366,
+  "title": "The Honest Dairyman",
+  "question": [
+   "An honest dairyman in preparing his milk for public consumption employed a can marked B, containing milk, and a can marked A, containing water. From can A he poured enough to double the contents of can B. Then he poured from can B into can A enough to double its contents. Then he finally poured from can A into can B until their contents were exactly equal. After these operations he would send the can A to London, and the puzzle is to discover what are the relative proportions of milk and water that he provides for the Londoners' breakfast-tables. Do they get equal proportions of milk and water – or two parts of milk and one of water – or what? It is an interesting question, though, curiously enough, we are not told how much milk or water he puts into the cans at the start of his operations."
+  ],
+  "answer": [
+   "Whatever the respective quantities of milk and water, the relative proportion sent to London would always be three parts of water to one of milk. But there are one or two points to be observed. There must originally be more water than milk, or there will be no water in A to double in the second transaction. And the water must not be more than three times the quantity of milk, or there will not be enough liquid in B to effect the second transaction. The third transaction has no effect on A, as the relative proportions in it must be the same as after the second transaction. It was introduced to prevent a quibble if the quantity of milk and water were originally the same; for though double \"nothing\" would be \"nothing,\" yet the third transaction in such a case could not take place."
+  ]
+ },
+ {
+  "number": 45,
+  "title": "Mother And Daughter",
+  "question": [
+   "\"Mother, I wish you would give me a bicycle,\" said a girl of twelve the other day.",
+   "\"I do not think you are old enough yet, my dear,\" was the reply. \"When I am only three times as old as you are you shall have one.\"",
+   "Now, the mother's age is forty-five years. When may the young lady expect to receive her present?"
+  ],
+  "answer": [
+   "In four and a half years, when the daughter will be sixteen years and a half and the mother forty-nine and a half years of age."
+  ]
+ },
+ {
+  "number": 392,
+  "title": "The Pebble Game",
+  "question": [
+   "Here is an interesting little puzzle game that I used to play with an acquaintance on the beach at Slocomb-on-Sea. Two players place an odd number of pebbles, we will say fifteen, between them. Then each takes in turn one, two, or three pebbles (as he chooses), and the winner is the one who gets the odd number. Thus, if you get seven and your opponent eight, you win. If you get six and he gets nine, he wins. Ought the first or second player to win, and how? When you have settled the question with fifteen pebbles try again with, say, thirteen."
+  ],
+  "answer": [
+   "In the case of fifteen pebbles, the first player wins if he first takes two. Then when he holds an odd number and leaves 1, 8, or 9 he wins, and when he holds an even number and leaves 4, 5, or 12 he also wins. He can always do one or other of these things until the end of the game, and so defeat his opponent. In the case of thirteen pebbles the first player must lose if his opponent plays correctly. In fact, the only numbers with which the first player ought to lose are 5 and multiples of 8 added to 5, such as 13, 21, 29, etc."
+  ]
+ },
+ {
+  "number": 73,
+  "title": "Donkey Riding",
+  "question": [
+   "During a visit to the seaside Tommy and Evangeline insisted on having a donkey race over the mile course on the sands. Mr. Dobson and some of his friends whom he had met on the beach acted as judges, but, as the donkeys were familiar acquaintances and declined to part company the whole way, a dead heat was unavoidable. However, the judges, being stationed at different points on the course, which was marked off in quarter-miles, noted the following results: – The first three-quarters were run in six and three-quarter minutes, the first half-mile took the same time as the second half, and the third quarter was run in exactly the same time as the last quarter. From these results Mr. Dobson amused himself in discovering just how long it took those two donkeys to run the whole mile. Can you give the answer?"
+  ],
+  "answer": [
+   "The complete mile was run in nine minutes. From the facts stated we cannot determine the time taken over the first and second quarter-miles separately, but together they, of course, took four and a half minutes. The last two quarters were run in two and a quarter minutes each."
+  ]
+ },
+ {
+  "number": 106,
+  "title": "The Muddletown Election",
+  "question": [
+   "At the last Parliamentary election at Muddletown 5,473 votes were polled. The Liberal was elected by a majority of 18 over the Conservative, by 146 over the Independent, and by 575 over the Socialist. Can you give a simple rule for figuring out how many votes were polled for each candidate?"
+  ],
+  "answer": [
+   "The numbers of votes polled respectively by the Liberal, the Conservative, the Independent, and the Socialist were 1,553, 1,535, 1,407, and 978 All that was necessary was to add the sum of the three majorities (739) to the total poll of 5,473 (making 6,212) and divide by 4, which gives us 1,553 as the poll of the Liberal. Then the polls of the other three candidates can, of course, be found by deducting the successive majorities from the last-mentioned number."
+  ]
+ },
+ {
+  "number": 346,
+  "title": "Setting The Board",
+  "question": [
+   "I have a single chessboard and a single set of chessmen. In how many different ways may the men be correctly set up for the beginning of a game? I find that most people slip at a particular point in making the calculation."
+  ],
+  "answer": [
+   "The White pawns may be arranged in 40,320 ways, the White rooks in 2 ways, the bishops in 2 ways, and the knights in 2 ways. Multiply these numbers together, and we find that the White pieces may be placed in 322,560 different ways. The Black pieces may, of course, be placed in the same number of ways. Therefore the men may be set up in 322,560 × 322,560 = 104,044,953,600 ways. But the point that nearly everybody overlooks is that the board may be placed in two different ways for every arrangement. Therefore the answer is doubled, and is 208,089,907,200 different ways."
+  ]
+ },
+ {
+  "number": 107,
+  "title": "The Suffragists' Meeting",
+  "question": [
+   "At a recent secret meeting of Suffragists a serious difference of opinion arose. This led to a split, and a certain number left the meeting. \"I had half a mind to go myself,\" said the chair-woman, \"and if I had done so, two-thirds of us would have retired.\" \"True,\" said another member; \"but if I had persuaded my friends Mrs. Wild and Christine Armstrong to remain we should only have lost half our number.\" Can you tell how many were present at the meeting at the start?"
+  ],
+  "answer": [
+   "Eighteen were present at the meeting and eleven left. If twelve had gone, two-thirds would have retired. If only nine had gone, the meeting would have lost half its members."
+  ]
+ },
+ {
+  "number": 182,
+  "title": "The Garden Puzzle",
+  "question": [
+   "Professor Rackbrain tells me that he was recently smoking a friendly pipe under a tree in the garden of a country acquaintance. The garden was enclosed by four straight walls, and his friend informed him that he had measured these and found the lengths to be 80, 45, 100, and 63 yards respectively. \"Then,\" said the professor, \"we can calculate the exact area of the garden.\" \"Impossible,\" his host replied, \"because you can get an infinite number of different shapes with those four sides.\" \"But you forget,\" Rackbrane said, with a twinkle in his eye, \"that you told me once you had planted this tree equidistant from all the four corners of the garden.\" Can you work out the garden's area?"
+  ],
+  "answer": [
+   "Half the sum of the four sides is 144. From this deduct in turn the four sides, and we get 64, 99, 44, and 81. Multiply these together, and we have as the result the square of 4,752. Therefore the garden contained 4,752 square yards. Of course the tree being equidistant from the four corners shows that the garden is a quadrilateral that may be inscribed in a circle."
+  ]
+ },
+ {
+  "number": 50,
+  "title": "The Bag Of Nuts",
+  "question": [
+   "Three boys were given a bag of nuts as a Christmas present, and it was agreed that they should be divided in proportion to their ages, which together amounted to 17½ years. Now the bag contained 770 nuts, and as often as Herbert took four Robert took three, and as often as Herbert took six Christopher took seven. The puzzle is to find out how many nuts each had, and what were the boys' respective ages."
+  ],
+  "answer": [
+   "It will be found that when Herbert takes twelve, Robert and Christopher will take nine and fourteen respectively, and that they will have together taken thirty-five nuts. As 35 is contained in 770 twenty-two times, we have merely to multiply 12, 9, and 14 by 22 to discover that Herbert's share was 264, Robert's 198, and Christopher's 308. Then, as the total of their ages is 17½ years or half the sum of 12, 9, and 14, their respective ages must be 6, 4½, and 7 years."
+  ]
+ },
+ {
+  "number": 110,
+  "title": "The Abbot's Puzzle",
+  "question": [
+   "The first English puzzlist whose name has come down to us was a Yorkshireman – no other than Alcuin, Abbot of Canterbury (A.D. 735-804). Here is a little puzzle from his works, which is at least interesting on account of its antiquity. \"If 100 bushels of corn were distributed among 100 people in such a manner that each man received three bushels, each woman two, and each child half a bushel, how many men, women, and children were there?\"",
+   "Now, there are six different correct answers, if we exclude a case where there would be no women. But let us say that there were just five times as many women as men, then what is the correct solution?"
+  ],
+  "answer": [
+   "The only answer is that there were 5 men, 25 women, and 70 children. There were thus 100 persons in all, 5 times as many women as men, and as the men would together receive 15 bushels, the women 50 bushels, and the children 35 bushels, exactly 100 bushels would be distributed."
+  ]
+ },
+ {
+  "number": 414,
+  "title": "Who Was First?",
+  "question": [
+   "Anderson, Biggs, and Carpenter were staying together at a place by the seaside. One day they went out in a boat and were a mile at sea when a rifle was fired on shore in their direction. Why or by whom the shot was fired fortunately does not concern us, as no information on these points is obtainable, but from the facts I picked up we can get material for a curious little puzzle for the novice.",
+   "It seems that Anderson only heard the report of the gun, Biggs only saw the smoke, and Carpenter merely saw the bullet strike the water near them. Now, the question arises: Which of them first knew of the discharge of the rifle?"
+  ],
+  "answer": [
+   "Biggs, who saw the smoke, would be first; Carpenter, who saw the bullet strike the water, would be second; and Anderson, who heard the report, would be last of all."
+  ]
+ },
+ {
+  "number": 347,
+  "title": "Counting The Rectangles",
+  "question": [
+   "Can you say correctly just how many squares and other rectangles the chessboard contains? In other words, in how great a number of different ways is it possible to indicate a square or other rectangle enclosed by lines that separate the squares of the board?"
+  ],
+  "answer": [
+   "There are 1,296 different rectangles in all, 204 of which are squares, counting the square board itself as one, and 1,092 rectangles that are not squares. The general formula is that a board of n² squares contains ((n² + n)²)/4 rectangles, of which (2n³ + 3n² + n)/6 are squares and (3n^4 + 2n³ - 3n² - 2n)/12 are rectangles that are not squares. It is curious and interesting that the total number of rectangles is always the square of the triangular number whose side is n."
+  ]
+ },
+ {
+  "number": 181,
+  "title": "The Three Railway Stations",
+  "question": [
+   "As I sat in a railway carriage I noticed at the other end of the compartment a worthy squire, whom I knew by sight, engaged in conversation with another passenger, who was evidently a friend of his.",
+   "\"How far have you to drive to your place from the railway station?\" asked the stranger.",
+   "\"Well,\" replied the squire, \"if I get out at Appleford, it is just the same distance as if I go to Bridgefield, another fifteen miles farther on; and if I changed at Appleford and went thirteen miles from there to Carterton, it would still be the same distance. You see, I am equidistant from the three stations, so I get a good choice of trains.\"",
+   "Now I happened to know that Bridgefield is just fourteen miles from Carterton, so I amused myself in working out the exact distance that the squire had to drive home whichever station he got out at. What was the distance?"
+  ],
+  "answer": [
+   "The three stations form a triangle, with sides 13, 14, and 15 miles. Make the 14 side the base; then the height of the triangle is 12 and the area 84. Multiply the three sides together and divide by four times the area. The result is eight miles and one-eighth, the distance required."
+  ]
+ },
+ {
+  "number": 368,
+  "title": "The Keg Of Wine",
+  "question": [
+   "Here is a curious little problem. A man had a ten-gallon keg full of wine and a jug. One day he drew off a jugful of wine and filled up the keg with water. Later on, when the wine and water had got thoroughly mixed, he drew off another jugful and again filled up the keg with water. It was then found that the keg contained equal proportions of wine and water. Can you find from these facts the capacity of the jug?"
+  ],
+  "answer": [
+   "The capacity of the jug must have been a little less than three gallons. To be more exact, it was 2.93 gallons."
+  ]
+ },
+ {
+  "number": 49,
+  "title": "Next-Door Neighbours",
+  "question": [
+   "There were two families living next door to one another at Tooting Bec – the Jupps and the Simkins. The united ages of the four Jupps amounted to one hundred years, and the united ages of the Simkins also amounted to the same. It was found in the case of each family that the sum obtained by adding the squares of each of the children's ages to the square of the mother's age equalled the square of the father's age. In the case of the Jupps, however, Julia was one year older than her brother Joe, whereas Sophy Simkin was two years older than her brother Sammy. What was the age of each of the eight individuals?"
+  ],
+  "answer": [
+   "Mr. Jupp 39, Mrs. Jupp 34, Julia 14, and Joe 13; Mr. Simkin 42; Mrs. Simkin 40; Sophy 10; and Sammy 8."
+  ]
+ },
+ {
+  "number": 105,
+  "title": "The Parish Council Election",
+  "question": [
+   "Here is an easy problem for the novice. At the last election of the parish council of Tittlebury-in-the-Marsh there were twenty-three candidates for nine seats. Each voter was qualified to vote for nine of these candidates or for any less number. One of the electors wants to know in just how many different ways it was possible for him to vote."
+  ],
+  "answer": [
+   "The voter can vote for one candidate in 23 ways, for two in 253 ways, for three in 1,771, for four in 8,855, for five in 33,649, for six in 100,947, for seven in 245,157, for eight in 490,314, and for nine candidates in 817,190 different ways. Add these together, and we get the total of 1,698,159 ways of voting."
+  ]
+ },
+ {
+  "number": 127,
+  "title": "Simple Division",
+  "question": [
+   "Sometimes a very simple question in elementary arithmetic will cause a good deal of perplexity. For example, I want to divide the four numbers, 701, 1,059, 1,417, and 2,312, by the largest number possible that will leave the same remainder in every case. How am I to set to work Of course, by a laborious system of trial one can in time discover the answer, but there is quite a simple method of doing it if you can only find it."
+  ],
+  "answer": [
+   "Subtract every number in turn from every other number, and we get 358 (twice), 716, 1,611, 1,253, and 895. Now, we see at a glance that, as 358 equals 2 × 179, the only number that can divide in every case without a remainder will be 179. On trial we find that this is such a divisor. Therefore, 179 is the divisor we want, which always leaves a remainder 164 in the case of the original numbers given."
+  ]
+ },
+ {
+  "number": 367,
+  "title": "Wine And Water",
+  "question": [
+   "Mr. Goodfellow has adopted a capital idea of late. When he gives a little dinner party and the time arrives to smoke, after the departure of the ladies, he sometimes finds that the conversation is apt to become too political, too personal, too slow, or too scandalous. Then he always manages to introduce to the company some new poser that he has secreted up his sleeve for the occasion. This invariably results in no end of interesting discussion and debate, and puts everybody in a good humour.",
+   "Here is a little puzzle that he propounded the other night, and it is extraordinary how the company differed in their answers. He filled a wine-glass half full of wine, and another glass twice the size one-third full of wine. Then he filled up each glass with water and emptied the contents of both into a tumbler. \"Now,\" he said, \"what part of the mixture is wine and what part water?\" Can you give the correct answer?"
+  ],
+  "answer": [
+   "The wine in small glass was one-sixth of the total liquid, and the wine in large glass two-ninths of total. Add these together, and we find that the wine was seven-eighteenths of total fluid, and therefore the water eleven-eighteenths."
+  ]
+ },
+ {
+  "number": 64,
+  "title": "The Three Clocks",
+  "question": [
+   "On Friday, April 1, 1898, three new clocks were all set going precisely at the same time – twelve noon. At noon on the following day it was found that clock A had kept perfect time, that clock B had gained exactly one minute, and that clock C had lost exactly one minute. Now, supposing that the clocks B and C had not been regulated, but all three allowed to go on as they had begun, and that they maintained the same rates of progress without stopping, on what date and at what time of day would all three pairs of hands again point at the same moment at twelve o'clock?"
+  ],
+  "answer": [
+   "As a mere arithmetical problem this question presents no difficulty. In order that the hands shall all point to twelve o'clock at the same time, it is necessary that B shall gain at least twelve hours and that C shall lose twelve hours. As B gains a minute in a day of twenty-four hours, and C loses a minute in precisely the same time, it is evident that one will have gained 720 minutes (just twelve hours) in 720 days, and the other will have lost 720 minutes in 720 days. Clock A keeping perfect time, all three clocks must indicate twelve o'clock simultaneously at noon on the 720th day from April 1, 1898. What day of the month will that be?",
+   "I published this little puzzle in 1898 to see how many people were aware of the fact that 1900 would not be a leap year. It was surprising how many were then ignorant on the point. Every year that can be divided by four without a remainder is bissextile or leap year, with the exception that one leap year is cut off in the century. 1800 was not a leap year, nor was 1900. On the other hand, however, to make the calendar more nearly agree with the sun's course, every fourth hundred year is still considered bissextile. Consequently, 2000, 2400, 2800, 3200, etc., will all be leap years. May my readers live to see them. We therefore find that 720 days from noon of April 1, 1898, brings us to noon of March 22, 1900."
+  ]
+ },
+ {
+  "number": 92,
+  "title": "Digital Square Numbers",
+  "question": [
+   "Here are the nine digits so arranged that they form four square numbers: 9, 81, 324, 576. Now, can you put them all together so as to form a single square number – (I) the smallest possible, and (II) the largest possible?"
+  ],
+  "answer": [
+   "So far as I know, there are no published tables of square numbers that go sufficiently high to be available for the purposes of this puzzle. The lowest square number containing all the nine digits once, and once only, is 139,854,276, the square of 11,826. The highest square number under the same conditions is, 923,187,456, the square of 30,384."
+  ]
+ },
+ {
+  "number": 74,
+  "title": "The Basket Of Potatoes",
+  "question": [
+   "A man had a basket containing fifty potatoes. He proposed to his son, as a little recreation, that he should place these potatoes on the ground in a straight line. The distance between the first and second potatoes was to be one yard, between the second and third three yards, between the third and fourth five yards, between the fourth and fifth seven yards, and so on – an increase of two yards for every successive potato laid down. Then the boy was to pick them up and put them in the basket one at a time, the basket being placed beside the first potato. How far would the boy have to travel to accomplish the feat of picking them all up? We will not consider the journey involved in placing the potatoes, so that he starts from the basket with them all laid out."
+  ],
+  "answer": [
+   "Multiply together the number of potatoes, the number less one, and twice the number less one, then divide by 3. Thus 50, 49, and 99 multiplied together make 242,550, which, divided by 3, gives us 80,850 yards as the correct answer. The boy would thus have to travel 45 miles and fifteen-sixteenths – a nice little recreation after a day's work."
+  ]
+ },
+ {
+  "number": 263,
+  "title": "King Arthur's Knights",
+  "question": [
+   "King Arthur sat at the Round Table on three successive evenings with his knights – Beleobus, Caradoc, Driam, Eric, Floll, and Galahad – but on no occasion did any person have as his neighbour one who had before sat next to him. On the first evening they sat in alphabetical order round the table. But afterwards King Arthur arranged the two next sittings so that he might have Beleobus as near to him as possible and Galahad as far away from him as could be managed. How did he seat the knights to the best advantage, remembering that rule that no knight may have the same neighbour twice?"
+  ],
+  "answer": [
+   "On the second evening King Arthur arranged the knights and himself in the following order round the table: A, F, B, D, G, E, C. On the third evening they sat thus, A, E, B, G, C, F, D. He thus had B next but one to him on both occasions (the nearest possible), and G was the third from him at both sittings (the furthest position possible). No other way of sitting the knights would have been so satisfactory."
+  ]
+ },
+ {
+  "number": 51,
+  "title": "How Old Was Mary?",
+  "question": [
+   "Here is a funny little age problem, by the late Sam Loyd, which has been very popular in the United States. Can you unravel the mystery?",
+   "The combined ages of Mary and Ann are forty-four years, and Mary is twice as old as Ann was when Mary was half as old as Ann will be when Ann is three times as old as Mary was when Mary was three times as old as Ann. How old is Mary? That is all, but can you work it out? If not, ask your friends to help you, and watch the shadow of bewilderment creep over their faces as they attempt to grip the intricacies of the question."
+  ],
+  "answer": [
+   "The age of Mary to that of Ann must be as 5 to 3. And as the sum of their ages was 44, Mary was 27½ and Ann 16½. One is exactly 11 years older than the other. I will now insert in brackets in the original statement the various ages specified: \"Mary is (27½) twice as old as Ann was (13¾) when Mary was half as old (24¾) as Ann will be (49½) when Ann is three times as old (49½) as Mary was (16½) when Mary was (16½) three times as old as Ann (5½).\" Now, check this backwards. When Mary was three times as old as Ann, Mary was 16½ and Ann 5½ (11 years younger). Then we get 49½ for the age Ann will be when she is three times as old as Mary was then. When Mary was half this she was 24¾. And at that time Ann must have been 13¾ (11 years younger). Therefore Mary is now twice as old – 27½, and Ann 11 years younger – 16½."
+  ]
+ },
+ {
+  "number": 93,
+  "title": "The Mystic Eleven",
+  "question": [
+   "Can you find the largest possible number containing any nine of the ten digits (calling nought a digit) that can be divided by 11 without a remainder? Can you also find the smallest possible number produced in the same way that is divisible by 11? Here is an example, where the digit 5 has been omitted: 896743012. This number contains nine of the digits and is divisible by 11, but it is neither the largest nor the smallest number that will work."
+  ],
+  "answer": [
+   "Most people know that if the sum of the digits in the odd places of any number is the same as the sum of the digits in the even places, then the number is divisible by 11 without remainder. Thus in 896743012 the odd digits, 20468, add up 20, and the even digits, 1379, also add up 20. Therefore the number may be divided by 11. But few seem to know that if the difference between the sum of the odd and the even digits is 11, or a multiple of 11, the rule equally applies. This law enables us to find, with a very little trial, that the smallest number containing nine of the ten digits (calling nought a digit) that is divisible by 11 is 102,347,586, and the highest number possible, 987,652,413."
+  ]
+ },
+ {
+  "number": 114,
+  "title": "Curious Numbers",
+  "question": [
+   "The number 48 has this peculiarity, that if you add 1 to it the result is a square number (49, the square of 7), and if you add 1 to its half, you also get a square number (25, the square of 5). Now, there is no limit to the numbers that have this peculiarity, and it is an interesting puzzle to find three more of them – the smallest possible numbers. What are they?"
+  ],
+  "answer": [
+   "The three smallest numbers, in addition to 48, are 1,680, 57,120, and 1,940,448. It will be found that 1,681 and 841, 57,121 and 28,561, 1,940,449 and 970,225, are respectively the squares of 41 and 29, 239 and 169, 1,393 and 985."
+  ]
+ }
+]

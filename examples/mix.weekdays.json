@@ -1,0 +1,219 @@
+{
+  "_comment": "An example that uses every setting: weekday sections, themes, searches and a local page. See docs/sections.md. Check each site's terms before you use its feed.",
+  "max_words": 15000,
+  "sections": [
+    {
+      "id": "news",
+      "title": "World",
+      "count": 2,
+      "max_age_days": 7,
+      "brief": "The stories from around the world that matter most. Prefer reporting and explanation over opinion.",
+      "feeds": [
+        "https://globalvoices.org/feed/",
+        "https://theconversation.com/global/politics/articles.atom"
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "Technology",
+      "count": 1,
+      "max_age_days": 14,
+      "brief": "One piece on how technology works or what it changes. No product announcements.",
+      "feeds": [
+        "https://theconversation.com/global/technology/articles.atom",
+        "https://www.eff.org/rss/updates.xml"
+      ],
+      "search": true
+    },
+    {
+      "id": "science",
+      "title": "Science",
+      "count": 1,
+      "max_age_days": 21,
+      "brief": "One finding or explainer, any field.",
+      "feeds": [
+        "https://theconversation.com/us/environment/articles.atom",
+        "https://www.nasa.gov/feed/"
+      ]
+    },
+    {
+      "id": "book",
+      "title": "From your bookshelf",
+      "count": 1,
+      "max_age_days": 3650,
+      "brief": "One piece related to the topic, setting or author of the book being read. No spoilers and no plain reviews. If no current book is known or nothing relates, pick a good piece about books.",
+      "feeds": [
+        "https://publicdomainreview.org/rss.xml",
+        "https://theconversation.com/global/arts/articles.atom"
+      ],
+      "search": true
+    },
+    {
+      "id": "surprise",
+      "title": "Surprise",
+      "count": 1,
+      "max_age_days": 60,
+      "brief": "One long read far from the reader's usual topics. No ideas essays, which have their own section.",
+      "feeds": [
+        "https://theconversation.com/global/articles.atom"
+      ],
+      "stand_in": true
+    },
+    {
+      "id": "space",
+      "title": "Space",
+      "count": 1,
+      "max_age_days": 3,
+      "brief": "One short article, only if something important happened in space: a launch or landing that made history, or a discovery. On most days there is nothing: then leave it empty.",
+      "feeds": [
+        "https://www.nasa.gov/feed/"
+      ],
+      "optional": true
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "count": 1,
+      "max_age_days": 1100,
+      "brief": "One piece that tells a story from history or explains how something came to be.",
+      "feeds": [
+        "https://theconversation.com/global/arts/articles.atom"
+      ],
+      "days": [
+        "mon",
+        "wed",
+        "sat"
+      ],
+      "phrases": [
+        "history of science",
+        "archaeology",
+        "maps"
+      ],
+      "skip": "podcast|quiz|video"
+    },
+    {
+      "id": "ideas",
+      "title": "Ideas & Counterpoints",
+      "count": 1,
+      "max_age_days": 400,
+      "brief": "One essay with a clear thesis on ethics, society, mind or art, that a thoughtful person could disagree with.",
+      "feeds": [
+        "https://theconversation.com/global/politics/articles.atom"
+      ],
+      "days": [
+        "tue",
+        "thu",
+        "sun"
+      ],
+      "counterpoint": true,
+      "phrases": [
+        "moral philosophy",
+        "aesthetics"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Games & Design",
+      "count": 1,
+      "max_age_days": 60,
+      "brief": "One piece on how games are made or work: design decisions, postmortems, technical deep dives.",
+      "feeds": [
+        "https://theconversation.com/global/technology/articles.atom"
+      ],
+      "days": [
+        "mon",
+        "thu"
+      ],
+      "phrases": [
+        "game design",
+        "postmortem game"
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food Science",
+      "count": 1,
+      "max_age_days": 1100,
+      "brief": "One short, practical piece on why a cooking technique works.",
+      "feeds": [
+        "https://theconversation.com/global/health/articles.atom"
+      ],
+      "days": [
+        "tue",
+        "fri"
+      ],
+      "phrases": [
+        "food science",
+        "fermentation"
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Travel",
+      "count": 1,
+      "max_age_days": 400,
+      "brief": "One place, dish or custom that helps to prepare a journey through Italy.",
+      "feeds": [
+        "https://globalvoices.org/feed/"
+      ],
+      "days": [
+        "sat"
+      ],
+      "themes": {
+        "2027-02-01": "Rome",
+        "2027-03-01": "Naples and the coast",
+        "2027-04-01": "practical tips: transport, etiquette, planning"
+      }
+    }
+  ],
+  "repo": {
+    "_comment": "One repository from GitHub's trending list, explained by the model from the project's own files.",
+    "title": "Trending on GitHub",
+    "on": true
+  },
+  "local": {
+    "_comment": "One page about one place, written by the model from the pages and feeds below. 'english': true drops texts in other languages.",
+    "title": "Around Utrecht",
+    "area": "Utrecht and the centre of the Netherlands",
+    "wishes": "Prefer small museums and places that are easy to reach by train.",
+    "days": [
+      "fri"
+    ],
+    "on": true,
+    "pages": [
+      "https://www.centraalmuseum.nl/en/exhibitions"
+    ],
+    "feeds": []
+  },
+  "backpage": {
+    "_comment": "Puzzles from the folder backpage/, and debate motions written by the model, in turn.",
+    "title": "The Back Page",
+    "days": [
+      "wed",
+      "sun"
+    ],
+    "on": true
+  },
+  "books": {
+    "_comment": "Suggested by the model, checked and rated at Open Library. count 0 drops the page.",
+    "title": "Books for you",
+    "count": 3
+  },
+  "headlines": {
+    "_comment": "Newest headlines and summaries from papers' own feeds, printed as they are. Articles are not opened, and no model sees this part. Each paper is off until you set it to true, and per_paper 0 drops the page.",
+    "title": "Headlines from other papers",
+    "per_paper": 4,
+    "feeds": [
+      {
+        "paper": "Financial Times",
+        "url": "https://www.ft.com/rss/home",
+        "on": false
+      },
+      {
+        "paper": "The Economist",
+        "url": "https://www.economist.com/latest/rss.xml",
+        "on": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!LICENSE*
+!mix.json
+!backpage
+!fonts
+!scripts
+!docker
+**/__pycache__

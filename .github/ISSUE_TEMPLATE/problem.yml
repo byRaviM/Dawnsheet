@@ -1,0 +1,17 @@
+name: Something doesn't work
+description: Tell us what happened, with the log.
+body:
+  - type: textarea
+    attributes: {label: What happened, and what did you expect?}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Your e-reader and its software version, placeholder: "Kobo Libra 2, 4.38"}
+  - type: dropdown
+    attributes: {label: How do you run it?, options: [Docker, Without Docker]}
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: The log
+      description: "From `docker compose logs --since 24h`. Take out the secret code of your download page first: it is in the link at the start."
+      render: text
+    validations: {required: true}

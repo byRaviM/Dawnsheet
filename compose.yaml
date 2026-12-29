@@ -1,0 +1,15 @@
+services:
+  dawnsheet:
+    build: .
+    image: dawnsheet
+    restart: unless-stopped
+    ports:
+      - "8090:8090"            # the download page, on your home network
+    volumes:
+      - ./my-paper:/data       # your settings, sections and papers
+    env_file:
+      - path: .env             # only for keys and tokens, see .env.example
+        required: false
+    stop_grace_period: 5s
+    security_opt:
+      - no-new-privileges:true
