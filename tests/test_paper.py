@@ -620,6 +620,20 @@ def test_the_newest_of_a_feed_are_offered_first(monkeypatch):
     assert [a["url"][-1] for a in curate.gather([{"id": "x", "feeds": ["f"], "max_age_days": 2}], {})] == ["2", "1", "0"]
 
 
+def test_no_feed_crowds_out_the_others(monkeypatch):
+    now = time.time()
+    feeds = {"busy": [now - 9 * 86400] * 5 + [now - n for n in range(5, 40)], "quiet": [now - 99]}   # too old ones don't count
+    monkeypatch.setattr(curate, "read_feed", lambda url: [
+        {"url": f"https://{url}.example/{n}", "title": "T", "summary": "", "time": t} for n, t in enumerate(feeds[url])])
+    s = {"id": "x", "feeds": list(feeds), "max_age_days": 2, "count": 1}
+    assert len(curate.gather([s], {})) == 26
+    monkeypatch.setitem(config.CFG, "per_source", 3)
+    config.write_json("printed.json", {"https://busy.example/6": int(now)})
+    found = curate.gather([s], {})
+    assert [a["url"][8:] for a in found] == ["busy.example/5", "busy.example/7", "busy.example/8", "quiet.example/0"]
+    assert [a["url"][8:] for a in curate.newest([s], found)][:3] == ["busy.example/5", "quiet.example/0", "busy.example/7"]
+
+
 def test_shared_feed_serves_the_weekday_section_first(monkeypatch):
     monkeypatch.setattr(curate, "read_feed", lambda url: [{"url": "https://a.example/1", "title": "T", "summary": "", "time": None}])
     s = {"feeds": ["f"], "max_age_days": 9}

@@ -39,6 +39,7 @@ DEFAULTS = {
     "min_book_ratings": 20,                # a suggested book needs this many ratings at Open Library
     "min_words": 250,                      # shorter pages are paywall stubs or blurbs
     "repeat_days": 400,                    # do not print the same article again within this
+    "per_source": 25,                      # articles offered per feed. Lower keeps the question short enough for Gemini if a mix has many feeds
     "handoff_dir": "",                     # where the book server picks up morning-paper.epub
     "pickup_file": "",                     # {"sha256": ...} of the paper that server took; may hold $VARIABLES
     "send_file": False,                    # the bot also sends the paper itself, to read on a phone

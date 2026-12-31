@@ -137,7 +137,10 @@ def gather(mix: list[dict], phrases: dict) -> list[dict]:
     seen = {u for u, t in read_json("printed.json", {}).items() if now - t < CFG["repeat_days"] * 86400}
     out = []
     for (s, source, _), items in zip(jobs, results):
+        offered = 0
         for a in sorted(items, key=lambda a: -(a["time"] or 0)):   # not every feed has the newest on top
+            if offered == CFG["per_source"]:
+                break
             if NOT_TEXT.search(a["url"]) or a["url"] in seen or (a["time"] and now - a["time"] > s["max_age_days"] * 86400):
                 continue
             named = f"{a['url']} {a['title']}"
@@ -146,6 +149,7 @@ def gather(mix: list[dict], phrases: dict) -> list[dict]:
                     or s.get("skip_tags") and re.search(s["skip_tags"], f"{named} [{', '.join(a.get('tags', []))}]", re.I)):
                 continue
             seen.add(a["url"])
+            offered += 1
             out.append({"id": len(out) + 1, "section": s["id"], "source": source, **a})
     return out
 

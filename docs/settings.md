@@ -9,6 +9,7 @@
 | `paper_time` | When the paper is made, such as `05:30`. If the computer was off then, it is still made up to six hours later |
 | `languages` | What you read, as told to the AI, such as `French and English` |
 | `engines` | The AIs that may be used. Empty means none. See [ai.md](ai.md) |
+| `per_source` | How many articles each feed may offer, the newest first. Lower it if a mix has many feeds and the question gets too long for Gemini |
 | `pictures` | Prints the articles' pictures, in colour. For e-readers with a colour screen |
 | `mix_file` | The file with your sections. See [sections.md](sections.md) |
 | `page_port`, `page_url` | Where the download page is, and the address you use for it if that differs |
