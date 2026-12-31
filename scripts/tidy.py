@@ -15,6 +15,11 @@ LEFTOVER = re.compile(
     r"(get in touch|related topics|related (stories|articles)|more on this story|read more|share( this)?|"
     r"(listen to this (essay|article)\s*)?(\d+ minutes? listen)?|"
     r"(enjoying [\w ]{1,30}\? )?(sign up|subscribe) (to|for) (our|the) [\w ]{0,30}newsletters?|"
+    # Notices of BBC, Works in Progress, Five Books and The New Atlantis.
+    r"published|this is our \w+ article from issue \d+\b.{0,150}|purchase a gift subscription by .{1,250}|"
+    r"\w+ \d{1,2}, \d{4}\. updated: \w+ \d{1,2}, \d{4}|"
+    r"five books aims to keep .{1,250}|five books interviews are expensive to produce\b.{0,200}|"
+    r"exhausted by science and tech debates that go nowhere\?|"
     # A pointer to another article: short, and a line of its own.
     r"read more: .{1,150})[\s.:!→»]*", re.I)
 # The BBC puts related stories in the text as a list, each with its age: "Published3 days ago", "Published17 October 2025".
@@ -52,7 +57,9 @@ def tidy(html: str) -> str:
         if CLOSING.fullmatch(text(head)) and all(e.tag in ("ul", "ol") for e in rest):
             for e in [head, *rest]:
                 e.drop_tree()
-    for block in body.xpath("./p | ./ul | ./ol | ./h2 | ./h3 | ./h4 | ./blockquote"):
+    # Some sites wrap their notices in divs. Lists and quotes are the article's, so nothing inside them is looked at.
+    for block in body.xpath("(. | .//div[not(ancestor::li or ancestor::blockquote)])/*[self::p or self::ul or self::ol "
+                            "or self::h2 or self::h3 or self::h4 or self::h5 or self::blockquote]"):
         related = block.tag in ("ul", "ol") and len(block) and all(re.search(AGE + "$", text(li), re.I) for li in block)
         if (related or re.fullmatch(AGE, text(block), re.I) or LEFTOVER.fullmatch(text(block))) and not block.xpath(".//img"):
             block.drop_tree()

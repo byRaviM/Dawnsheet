@@ -402,6 +402,28 @@ def test_small_text_and_code_survive_and_leftovers_go(monkeypatch):
     assert "Related" not in tidy.tidy(bbc) and "ago" not in tidy.tidy(bbc)   # the list goes with its heading
 
 
+def test_leftovers_go_even_inside_divs():
+    html = ("<html><body><ul><li>Published</li></ul>"
+            "<p>This is our second article from Issue 27, which arrives with print subscribers next week.</p>"
+            "<h5>Purchase a gift subscription by 14th December for your recipient to receive a beautifully gift-wrapped "
+            "copy of Issue 27 in time for Christmas.</h5>"
+            '<div class="date-and-credit"><p class="date">December 29, 2026. Updated: December 30, 2026</p></div>'
+            '<div class="update"><p>Five Books aims to keep its book recommendations and interviews up to date. If you are '
+            "the interviewee and would like to update your choice of books (or even just what you say about them) please "
+            "email us at [email protected]</p></div>"
+            '<div class="row"><div class="columns"><p class="also">Five Books interviews are expensive to produce. If '
+            "you've enjoyed this interview, please support us by donating a small amount.</p></div></div>"
+            "<p>Exhausted by science and tech debates that go nowhere?</p>"
+            "<div><p>Published in 1950, the book sold well.</p></div><p>He wanted to purchase a gift subscription.</p>"
+            "<blockquote><div><p>Published</p></div><p>A quote.</p></blockquote><ul><li><div><p>Published</p></div></li><li>Bread</li></ul>"
+            "</body></html>")
+    left = tidy.tidy(html)
+    for gone in ("Issue 27", "Updated:", "Five Books", "Exhausted"):
+        assert gone not in left, gone
+    assert "Published in 1950, the book sold well." in left and "He wanted to purchase a gift subscription." in left
+    assert left.count("Published") == 3 and "Bread" in left   # quotes and lists are not looked into
+
+
 def test_editor_knows_the_last_headlines(monkeypatch, data):
     monkeypatch.setenv("DAWNSHEET_DATE", "2026-12-29")
     config.write_json("editions.json", [{"date": d, "title": t} for d, t in (
