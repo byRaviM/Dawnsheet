@@ -425,6 +425,20 @@ def test_site_name_is_no_title_and_sign_ups_are_left_out(monkeypatch):
     assert build.extract_article("https://www.site.org/pt/a", "Listed")["title"] == "An article with its own title"
 
 
+@pytest.mark.parametrize("said, printed", [
+    ('"isAccessibleForFree": false', False), ('"isAccessibleForFree":"False"', False), ('"isAccessibleForFree":"http://schema.org/False"', False),
+    ('"isAccessibleForFree":"http:\\/\\/schema.org\\/False"', False),
+    ('"isAccessibleForFree": true', True), ('"name": "x"', True)])
+def test_articles_for_subscribers_are_skipped(monkeypatch, said, printed):
+    html = page("Story", 900).decode().replace("</body>", '<script type="application/ld+json">{%s}</script></body>' % said)
+    monkeypatch.setattr(build, "fetch", lambda url, timeout=30: html.encode())
+    if printed:
+        assert build.extract_article("https://a.example/1")["html"]
+    else:
+        with pytest.raises(build.ArticleFailure, match="subscribers"):
+            build.extract_article("https://a.example/1")
+
+
 def test_same_event_is_printed_once(monkeypatch, data):
     monkeypatch.setattr(build, "extract_article", lambda url, listed=None: {"url": url, "html": "word " * 900})
     config.write_json("picks.json", [{**pick(1, "news"), "event": "chip law"}, {**pick(2, "technology"), "event": "chip law"},

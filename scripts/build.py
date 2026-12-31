@@ -130,12 +130,24 @@ def is_site_name(title: str, site: "str | None", domain: str) -> bool:
     return plain(title) in {plain(site or ""), plain(domain), plain(domain.rsplit(".", 1)[0]), ""}
 
 
+NOT_FREE = re.compile(r'"isAccessibleForFree"\s*:\s*"?(?:https?:[\\/]+schema\.org[\\/]+)?false\b', re.I)
+
+
+def for_subscribers(page: str) -> bool:
+    """Does the publisher itself mark this article as not free to read? Some sites put the whole text
+    in the page anyway, so counting words doesn't show it. Most free sites say nothing at all."""
+    return any(NOT_FREE.search(data) for data in
+               re.findall(r"<script[^>]+application/ld\+json[^>]*>(.*?)</script>", page, re.S | re.I))
+
+
 def extract_article(url: str, listed: "str | None" = None) -> dict:
     """Fetch + extract one article, raising ArticleFailure on failure. listed is its title in the feed."""
     try:
         downloaded = decode_file(fetch(url))
     except FetchError as e:
         raise ArticleFailure(str(e)) from e
+    if for_subscribers(downloaded):
+        raise ArticleFailure("for subscribers, says the site")
     domain = urlparse(url).netloc.replace("www.", "")
     downloaded = drop_sign_ups(downloaded)
     html = trafilatura.extract(mark(join_blocks(downloaded, domain)), output_format="html",
