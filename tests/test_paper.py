@@ -602,6 +602,24 @@ def test_gather_draws_from_archives_and_skips(monkeypatch):
     assert [f["url"] for f in curate.gather([s], {})] == [f["url"] for f in found]   # the same all day
 
 
+def test_tags_have_a_pattern_of_their_own(monkeypatch):
+    items = "".join(f"<item><title>{t}</title><link>https://a.example/{t}</link>{''.join(f'<category>{c}</category>' for c in tags)}</item>"
+                    for t, tags in (("plain", []), ("tagged", ["Science", "Video"]), ("advert", ["Science", "Press release"]), ("video-1", [])))
+    sitemap = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:n="http://www.google.com/schemas/sitemap-news/0.9"><url>'
+               "<loc>https://b.example/1</loc><n:news><n:title>untagged</n:title><n:publication_date>2026-12-28</n:publication_date></n:news></url></urlset>")
+    pages = {"feed": f"<rss><channel>{items}</channel></rss>", "map": sitemap}
+    monkeypatch.setattr(curate, "fetch", lambda url: pages[url].encode())
+    s = {"id": "x", "feeds": ["feed", "map"], "max_age_days": 9999, "skip": "video", "skip_tags": r"\[.*press release"}
+    assert [a["title"] for a in curate.gather([s], {})] == ["plain", "tagged", "untagged"]
+
+
+def test_the_newest_of_a_feed_are_offered_first(monkeypatch):
+    now = time.time()
+    monkeypatch.setattr(curate, "read_feed", lambda url: [
+        {"url": f"https://a.example/{n}", "title": "T", "summary": "", "time": t} for n, t in enumerate((None, now - 60, now))])
+    assert [a["url"][-1] for a in curate.gather([{"id": "x", "feeds": ["f"], "max_age_days": 2}], {})] == ["2", "1", "0"]
+
+
 def test_shared_feed_serves_the_weekday_section_first(monkeypatch):
     monkeypatch.setattr(curate, "read_feed", lambda url: [{"url": "https://a.example/1", "title": "T", "summary": "", "time": None}])
     s = {"feeds": ["f"], "max_age_days": 9}

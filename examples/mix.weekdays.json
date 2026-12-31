@@ -89,7 +89,8 @@
         "archaeology",
         "maps"
       ],
-      "skip": "podcast|quiz|video"
+      "skip": "podcast|quiz|video",
+      "skip_tags": "\\[.*press release"
     },
     {
       "id": "ideas",

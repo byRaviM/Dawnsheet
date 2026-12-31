@@ -45,7 +45,8 @@ def read_feed(url: str) -> list[dict]:
         when = e.get("published_parsed") or e.get("updated_parsed")
         if e.get("link") and e.get("title"):
             items.append({"url": e.link, "title": clean(e.title, 200), "summary": clean(e.get("summary"), 300),
-                          "time": calendar.timegm(when) if when else None})
+                          "time": calendar.timegm(when) if when else None,
+                          "tags": [clean(t.get("term"), 50) for t in e.get("tags") or []]})
     return items
 
 
@@ -136,10 +137,13 @@ def gather(mix: list[dict], phrases: dict) -> list[dict]:
     seen = {u for u, t in read_json("printed.json", {}).items() if now - t < CFG["repeat_days"] * 86400}
     out = []
     for (s, source, _), items in zip(jobs, results):
-        for a in items:
+        for a in sorted(items, key=lambda a: -(a["time"] or 0)):   # not every feed has the newest on top
             if NOT_TEXT.search(a["url"]) or a["url"] in seen or (a["time"] and now - a["time"] > s["max_age_days"] * 86400):
                 continue
-            if s.get("skip") and re.search(s["skip"], a["url"] + " " + a["title"], re.I):
+            named = f"{a['url']} {a['title']}"
+            # Tags have a pattern of their own: a word like "video" in them says little about the article.
+            if (s.get("skip") and re.search(s["skip"], named, re.I)
+                    or s.get("skip_tags") and re.search(s["skip_tags"], f"{named} [{', '.join(a.get('tags', []))}]", re.I)):
                 continue
             seen.add(a["url"])
             out.append({"id": len(out) + 1, "section": s["id"], "source": source, **a})

@@ -15,6 +15,7 @@
 | `phrases` | Fixed Hacker News searches, three of them each day |
 | `archives` | Site maps from which older articles are drawn |
 | `skip` | A pattern for addresses and titles to leave out |
+| `skip_tags` | The same, with the feed's own tags behind the title, as in `[Science, Press release]` |
 | `themes` | What the section is about until each date |
 | `counterpoint` | Adds the thesis and the strongest objection, written by the AI |
 
