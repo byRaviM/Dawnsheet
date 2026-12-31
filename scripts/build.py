@@ -123,6 +123,20 @@ def drop_sign_ups(page: str) -> str:
     return lxml.html.tostring(tree, encoding="unicode")
 
 
+def drop_site_text(page: str, domain: str) -> str:
+    """SAPO puts its own AI summary and notices before the story, The Art Newspaper a link to another article in it."""
+    unwanted = {"sapo.pt": "//*[@data-widget='modal'] | //section[contains(@class, 'detail-content-header')]",
+                "theartnewspaper.com": "//*[@itemprop='articleBody']//a[h4]"}
+    path = next((x for site, x in unwanted.items() if domain == site or domain.endswith("." + site)), None)
+    if not path:
+        return page
+    tree = lxml.html.fromstring(page)
+    for el in tree.xpath(path):
+        if el.getparent() is not None:
+            el.drop_tree()
+    return lxml.html.tostring(tree, encoding="unicode")
+
+
 def is_site_name(title: str, site: "str | None", domain: str) -> bool:
     """Some pages have the site's logo as their only big heading, and that is then taken for the title."""
     def plain(text: str) -> str:
@@ -149,15 +163,16 @@ def extract_article(url: str, listed: "str | None" = None) -> dict:
     if for_subscribers(downloaded):
         raise ArticleFailure("for subscribers, says the site")
     domain = urlparse(url).netloc.replace("www.", "")
-    downloaded = drop_sign_ups(downloaded)
+    downloaded = drop_site_text(drop_sign_ups(downloaded), domain)
     html = trafilatura.extract(mark(join_blocks(downloaded, domain)), output_format="html",
                                include_links=False, include_images=False,
+                               include_comments=False,   # of readers, as on Substack
                                with_metadata=False)
     if not html:
         raise ArticleFailure("no content extracted")
     if CFG["pictures"]:
         with_pictures = trafilatura.extract(mark(join_blocks(downloaded, domain)), output_format="html",
-                                            include_links=False, include_images=True, with_metadata=False)
+                                            include_links=False, include_images=True, include_comments=False, with_metadata=False)
         # Now and then the text itself comes out shorter. Then only the lead picture is used.
         if with_pictures and _text_words(with_pictures) >= 0.97 * _text_words(html):
             html = with_pictures

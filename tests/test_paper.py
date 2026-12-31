@@ -439,6 +439,31 @@ def test_articles_for_subscribers_are_skipped(monkeypatch, said, printed):
             build.extract_article("https://a.example/1")
 
 
+@pytest.mark.parametrize("pictures", [False, True])
+def test_text_of_the_site_is_left_out(monkeypatch, pictures):
+    monkeypatch.setitem(config.CFG, "pictures", pictures)
+    story = "".join(f"<p>{'palavra ' * 60}{i}.</p>" for i in range(8))
+    sapo = ("<html><body><article><section class='detail-content-header'>3 minutos de leitura</section><div data-widget='modal'><ul><li>"
+            + "Resumo da IA " * 60 + f"</li></ul><p>Feedback</p></div><h2>A entrada.</h2><div id='DetailContent'>{story}</div></article></body></html>")
+    art = f"<html><body><div itemprop='articleBody'>{story}<div><a href='/x'><h4>Another article</h4></a></div>{story}</div></body></html>"
+    pages = {"https://lifestyle.sapo.pt/a": sapo, "https://www.theartnewspaper.com/a": art}
+    monkeypatch.setattr(build, "fetch", lambda url, timeout=30: pages[url].encode())
+    html = [build.extract_article(url)["html"] for url in pages]
+    assert "palavra 7." in html[0] and "A entrada" in html[0]
+    assert not any(w in html[0] for w in ("Resumo", "Feedback", "minutos"))
+    assert "palavra 7." in html[1] and "Another article" not in build.drop_site_text(art, "theartnewspaper.com")
+    assert build.drop_site_text(sapo, "notsapo.pt") == sapo
+
+
+@pytest.mark.parametrize("pictures", [False, True])
+def test_readers_comments_are_not_printed(monkeypatch, pictures):
+    monkeypatch.setitem(config.CFG, "pictures", pictures)
+    html = page("Story", 900).decode().replace("</body>", '<div id="comments" class="comments-section"><div class="comment"><p>'
+                                               "Thanks for writing this, I really enjoyed it a lot.</p></div></div></body>")
+    monkeypatch.setattr(build, "fetch", lambda url, timeout=30: html.encode())
+    assert "enjoyed" not in build.extract_article("https://a.example/1")["html"]
+
+
 def test_same_event_is_printed_once(monkeypatch, data):
     monkeypatch.setattr(build, "extract_article", lambda url, listed=None: {"url": url, "html": "word " * 900})
     config.write_json("picks.json", [{**pick(1, "news"), "event": "chip law"}, {**pick(2, "technology"), "event": "chip law"},
