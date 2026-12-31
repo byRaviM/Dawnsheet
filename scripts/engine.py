@@ -46,7 +46,7 @@ def ask(system: str, prompt: str, schema: dict) -> dict:
             if name != first:
                 used["helper"] = name
             write_json("used.json", {**used, "engine": name})
-            print(f"{NAMES[name]} answered in {time.monotonic() - start:.0f} s")
+            print(f"{NAMES[name]} answered in {time.monotonic() - start:.0f} s, to a question of {len(prompt):,} characters")
             return answer
         except Exception as e:  # whatever went wrong, the paper matters more
             failed = f"{e}"[:300] or type(e).__name__

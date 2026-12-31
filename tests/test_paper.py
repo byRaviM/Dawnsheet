@@ -345,18 +345,25 @@ def test_gemini_gets_no_tools_and_no_other_logins(monkeypatch, tmp_path):
     assert "command(*)" in (gemini.home() / ".gemini/antigravity-cli/settings.json").read_text()
 
 
+def test_a_too_long_question_is_named_with_its_length(monkeypatch, tmp_path):
+    fake_gemini(monkeypatch, tmp_path, "finish")
+    with pytest.raises(RuntimeError, match="too long for Gemini: 181,234 characters"):
+        gemini.ask("s", "x" * 181_234, {})
+
+
 def test_gemini_answer_is_dropped_if_it_used_a_tool(monkeypatch, tmp_path):
     fake_gemini(monkeypatch, tmp_path, "run_command")
     with pytest.raises(RuntimeError, match="run_command"):
         gemini.ask("s", "p", {})
 
 
-def test_model_switch_and_fallback(monkeypatch, data):
+def test_model_switch_and_fallback(monkeypatch, data, capsys):
     monkeypatch.setattr(claude, "ask", lambda *a: {"by": "claude"})
     monkeypatch.setattr(gemini, "ask", lambda *a: {"by": "gemini"})
     assert engine.ask("s", "p", {}) == {"by": "claude"}
     assert "Gemini (gemini-4-neon" in inbox.command("/model Gemini")
-    assert engine.ask("s", "p", {}) == {"by": "gemini"}
+    assert engine.ask("s", "p" * 1500, {}) == {"by": "gemini"}
+    assert "to a question of 1,500 characters" in capsys.readouterr().out
     assert "Gemini (" in inbox.command("/model nonsense")      # shows the current one, changes nothing
 
     def broken(*a):

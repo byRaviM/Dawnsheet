@@ -43,7 +43,7 @@ def ask(system: str, prompt: str, schema: dict) -> dict:
     if not state.exists():
         raise RuntimeError("Gemini is not signed in")
     if len(prompt) > 180_000:   # the program silently cuts a question at about 190,000
-        raise RuntimeError("the question is too long for Gemini")
+        raise RuntimeError(f"the question is too long for Gemini: {len(prompt):,} characters")
     (state / "settings.json").write_text(json.dumps(SETTINGS))
     agents = home() / ".gemini/config/agents"
     shutil.rmtree(home() / ".gemini/config", ignore_errors=True)
