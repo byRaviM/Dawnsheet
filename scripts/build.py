@@ -516,18 +516,20 @@ def _fp_summary(html_text: str, max_sentences: int, max_chars: int) -> str:
 
 def headline_papers() -> dict:
     """{paper: [{title, summary, url}]} from the feeds of papers behind a subscription."""
-    conf, papers = load_mix().get("headlines", {}), {}
+    conf, papers, seen = load_mix().get("headlines", {}), {}, set()
     for feed in conf.get("feeds", []) if conf.get("per_paper") else ():
         if not feed["on"]:
             continue
         paper, url = feed["paper"], feed["url"]
         try:
-            items = read_feed(url)[:conf["per_paper"]]
+            # A paper may have a feed per section, and those share articles.
+            items = [i for i in read_feed(url) if i["url"].split("?")[0] not in seen][:feed.get("count", conf["per_paper"])]
         except Exception as e:  # this page is an extra; the paper goes out without it
             log(f"headlines skipped for {paper}: {type(e).__name__}: {e}")
             continue
         if items:
             papers[paper] = items
+            seen |= {i["url"].split("?")[0] for i in items}
     return papers
 
 

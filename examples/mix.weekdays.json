@@ -200,7 +200,7 @@
     "count": 3
   },
   "headlines": {
-    "_comment": "Newest headlines and summaries from papers' own feeds, printed as they are. Articles are not opened, and no model sees this part. Each paper is off until you set it to true, and per_paper 0 drops the page.",
+    "_comment": "Newest headlines and summaries from papers' own feeds, printed as they are. Articles are not opened, and no model sees this part. Each paper is off until you set it to true, and per_paper 0 drops the page. 'count' gives a feed its own number instead of per_paper.",
     "title": "Headlines from other papers",
     "per_paper": 4,
     "feeds": [
@@ -212,7 +212,8 @@
       {
         "paper": "The Economist",
         "url": "https://www.economist.com/latest/rss.xml",
-        "on": false
+        "on": false,
+        "count": 2
       }
     ]
   }

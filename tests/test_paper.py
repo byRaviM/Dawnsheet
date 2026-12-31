@@ -464,6 +464,14 @@ def test_readers_comments_are_not_printed(monkeypatch, pictures):
     assert "enjoyed" not in build.extract_article("https://a.example/1")["html"]
 
 
+def test_a_headline_is_printed_under_one_section(monkeypatch):
+    feeds = {"w": ["1", "2", "3"], "t": ["2?x=1", "1", "4", "5"]}
+    monkeypatch.setattr(build, "load_mix", lambda: {"headlines": {"per_paper": 2, "feeds": [
+        {"paper": f"FT: {u}", "url": u, "on": True, **more} for u, more in (("w", {}), ("t", {"count": 1}))]}})
+    monkeypatch.setattr(build, "read_feed", lambda url: [{"url": f"https://a.example/{n}"} for n in feeds[url]])
+    assert {p: [i["url"][-1] for i in items] for p, items in build.headline_papers().items()} == {"FT: w": ["1", "2"], "FT: t": ["4"]}
+
+
 def test_same_event_is_printed_once(monkeypatch, data):
     monkeypatch.setattr(build, "extract_article", lambda url, listed=None: {"url": url, "html": "word " * 900})
     config.write_json("picks.json", [{**pick(1, "news"), "event": "chip law"}, {**pick(2, "technology"), "event": "chip law"},

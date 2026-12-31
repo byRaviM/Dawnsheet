@@ -26,6 +26,6 @@ Pages outside the sections, each with a `title`. Without an AI, only `backpage` 
 - `local`: a page about the place in `area`, written by the AI from `pages` and `feeds`. `wishes` says what you like to find there.
 - `backpage`: a puzzle or a debate motion, in turn. A sudoku collection can be added as `backpage/sudoku.json` with `backpage/img/`.
 - `books`: `count` suggestions, checked and rated at Open Library.
-- `headlines`: headlines that other papers publish in their own feeds. Their articles are never opened, and no AI sees them.
+- `headlines`: headlines that other papers publish in their own feeds. Their articles are never opened, and no AI sees them. `per_paper` says how many each feed gives, and `count` gives one feed its own number.
 
 `python tools/check_feeds.py` shows which feeds work. A site's terms decide whether you may use its feed. Nothing here gets around a paywall, and changes that would are refused.
