@@ -38,7 +38,7 @@ def main(folder: Path) -> Path:
         return (f'<html lang="en"><head><title>{a["title"]}</title>{image}<meta property="article:published_time" content="{today()}">'
                 f'</head><body><article><h1>{a["title"]}</h1>{"".join(f"<p>{p}</p>" for p in a["text"])}</article></body></html>').encode()
     build.fetch = build.pictures.fetch = fetch
-    for old in ("printed.json", "edition.txt", "backpage_state.json"):
+    for old in ("printed.json", "swapped.json", "edition.txt", "backpage_state.json"):
         (folder / old).unlink(missing_ok=True)
     write_json("picks.json", [{"id": i, "section": a["section"], "url": f"{SITE}{i}", "title": a["title"], "why": a["why"], "event": ""}
                               for i, a in enumerate(articles)])

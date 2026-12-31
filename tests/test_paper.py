@@ -713,6 +713,22 @@ def test_as_few_articles_as_possible_are_swapped(monkeypatch, data):
     assert [a["url"][-1] for a in build.collect()[0]] == ["1", "3", "6", "4"]
 
 
+def test_a_swapped_article_keeps_its_place_the_next_day(monkeypatch, data):
+    small_paper(monkeypatch, {"1": 600, "2": 3000, "3": 1000, "4": 5700, "5": 4000, "6": 600}, limit=8500)
+    config.write_json("picks.json", [pick(1, "news"), pick(2, "a"), pick(3, "a"), pick(6, "b"), pick(4, "surprise"), pick(5, "surprise")])
+    config.write_json("swapped.json", {"https://example.com/9": time.time() - 15 * 86400})
+    assert [a["url"][-1] for a in build.collect()[0]] == ["1", "2", "6", "5"]
+    assert list(config.read_json("swapped.json")) == ["https://example.com/4"]   # old entries are dropped
+    assert [a["url"][-1] for a in build.collect()[0]] == ["1", "3", "6", "4"]
+
+
+def test_a_swapped_article_makes_way_again_if_no_other_can(monkeypatch, data):
+    small_paper(monkeypatch, {"1": 600, "2": 3000, "4": 5700, "5": 4000, "6": 600}, limit=8500)
+    config.write_json("picks.json", [pick(1, "news"), pick(2, "a"), pick(6, "b"), pick(4, "surprise"), pick(5, "surprise")])
+    for _ in range(2):
+        assert [a["url"][-1] for a in build.collect()[0]] == ["1", "2", "6", "5"]
+
+
 def test_local_page_keeps_only_what_a_source_says(monkeypatch, data):
     monkeypatch.setenv("DAWNSHEET_DATE", "2027-01-01")
     monkeypatch.setattr(local, "material", lambda conf: [

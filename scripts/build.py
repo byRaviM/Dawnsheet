@@ -294,17 +294,25 @@ def collect() -> tuple[list[dict], list[str]]:
     total = extra_words() + sum(a["words"] for arts in edition.values() for a in arts)
     if limit and total > limit:
         spares = {s["id"]: list(iter(lambda s=s: take(s), None)) for s in mix}
+        # What made way before is spared now, or a first choice could be swapped out day after day.
+        now = time.time()
+        before = {u: t for u, t in read_json("swapped.json", {}).items() if now - t < 14 * 86400}
+        swapped = {}
         while total > limit:
             # What each possible swap saves. Best is one swap that is just enough, else the one that saves most.
             options = [(a["words"] - b["words"], s["id"], i, n) for s in mix for i, a in enumerate(edition[s["id"]])
                        for n, b in enumerate(spares[s["id"]]) if b["words"] < a["words"]]
             if not options:
                 break
+            options = [o for o in options if edition[o[1]][o[2]]["url"] not in before] or options
             saved, name, i, n = min((o for o in options if o[0] >= total - limit), default=max(options))
             old, new = edition[name][i], spares[name].pop(n)
             log(f"too long by {total - limit} words: {old['url']} ({old['words']}) makes way for {new['url']} ({new['words']})")
             total -= saved
             edition[name][i] = new
+            swapped[old["url"]] = now
+        if swapped:
+            write_json("swapped.json", {**before, **swapped})
     log(f"{total} words in total")
     return [a for s in mix for a in edition[s["id"]]], notes
 
