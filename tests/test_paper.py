@@ -637,6 +637,13 @@ def test_long_paper_swaps_its_longest_article(monkeypatch, data):
     assert [a["url"][-1] for a in build.collect()[0]] == ["1", "2", "3", "5"]   # the shortest there is
 
 
+def test_as_few_articles_as_possible_are_swapped(monkeypatch, data):
+    """Swapping the longest saves too little here, and one shorter article is enough."""
+    small_paper(monkeypatch, {"1": 600, "2": 3000, "3": 1000, "4": 5700, "5": 5200, "6": 600}, limit=8500)
+    config.write_json("picks.json", [pick(1, "news"), pick(2, "a"), pick(3, "a"), pick(6, "b"), pick(4, "surprise"), pick(5, "surprise")])
+    assert [a["url"][-1] for a in build.collect()[0]] == ["1", "3", "6", "4"]
+
+
 def test_local_page_keeps_only_what_a_source_says(monkeypatch, data):
     monkeypatch.setenv("DAWNSHEET_DATE", "2027-01-01")
     monkeypatch.setattr(local, "material", lambda conf: [

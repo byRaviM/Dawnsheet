@@ -18,7 +18,7 @@
 | `themes` | What the section is about until each date |
 | `counterpoint` | Adds the thesis and the strongest objection, written by the AI |
 
-`max_words` caps the paper: the longest article makes way for a shorter runner-up.
+`max_words` caps the paper: as few articles as possible make way for a shorter runner-up of their section.
 
 Pages outside the sections, each with a `title`. Without an AI, only `backpage` and `headlines` are made:
 

@@ -292,21 +292,19 @@ def collect() -> tuple[list[dict], list[str]]:
 
     limit = load_mix().get("max_words")
     total = extra_words() + sum(a["words"] for arts in edition.values() for a in arts)
-    swaps = sorted(((a["words"], s["id"], i) for s in mix for i, a in enumerate(edition[s["id"]])), reverse=True)
-    for words, name, i in swaps:
-        if not limit or total <= limit:
-            break
-        best = edition[name][i]
-        while total - words + best["words"] > limit:
-            other = take(next(s for s in mix if s["id"] == name))
-            if not other:
+    if limit and total > limit:
+        spares = {s["id"]: list(iter(lambda s=s: take(s), None)) for s in mix}
+        while total > limit:
+            # What each possible swap saves. Best is one swap that is just enough, else the one that saves most.
+            options = [(a["words"] - b["words"], s["id"], i, n) for s in mix for i, a in enumerate(edition[s["id"]])
+                       for n, b in enumerate(spares[s["id"]]) if b["words"] < a["words"]]
+            if not options:
                 break
-            if other["words"] < best["words"]:
-                best = other
-        if best["words"] < words:
-            log(f"too long by {total - limit} words: {edition[name][i]['url']} ({words}) makes way for {best['url']} ({best['words']})")
-            total += best["words"] - words
-            edition[name][i] = best
+            saved, name, i, n = min((o for o in options if o[0] >= total - limit), default=max(options))
+            old, new = edition[name][i], spares[name].pop(n)
+            log(f"too long by {total - limit} words: {old['url']} ({old['words']}) makes way for {new['url']} ({new['words']})")
+            total -= saved
+            edition[name][i] = new
     log(f"{total} words in total")
     return [a for s in mix for a in edition[s["id"]]], notes
 
